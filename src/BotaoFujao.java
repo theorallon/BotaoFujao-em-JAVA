@@ -6,35 +6,46 @@ import javax.swing.*;
 
 
 public class BotaoFujao extends JFrame {  
-    //
+
+    // Criação de componentes
     private JButton botao;
     private JPanel painel;
     private Random random = new Random();
 
+    //Constructor = Ação de construir a classe
     public BotaoFujao(){
+        //Titulo
         setTitle("Botão Fujão");
+        //tamanho da tela
         setSize(600,400);
         //Para o programa quando a janela for fechada
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        //local de aparição
         setLocationRelativeTo(null);
 
+        //criação do painel
         painel = new JPanel(null);
+        //adiciona painel na tela
         add(painel);
 
-        //propriedades do botão
+        //Cria o botão
         botao = new JButton("Clique aqui!");
+        //Define tamanho do botão
         botao.setBounds(220, 150, 120, 40);
 
-        //Cria o botão no painel
+        //Adicionar o botão no painel
         painel.add(botao);
+        //Movimento do mouse
         painel.addMouseMotionListener(new MouseMotionAdapter() {
 
+            //Metodo chamado sempre que o mouse se move
             @Override
 
             public void mouseMoved(MouseEvent e){
                 fugirDoMouse(e);
             }
         });
+        //Torna a Tela visível
         setVisible(true);
     }
 
@@ -51,26 +62,28 @@ public class BotaoFujao extends JFrame {
         int botaoLargura = botao.getWidth();
         int botaoAltura = botao.getHeight();
 
-        //
+        //Calcular o centro do botão
         int centroBotaoX = botaoX + botaoLargura /2;
         int centroBotaoY = botaoY + botaoAltura /2;
 
-        //Calculo Distancia
+        //Calculo Distancia (teorema de Pitagoras)
         double distancia = Math.sqrt(
             Math.pow(mouseX - centroBotaoX, 2) + Math.pow(mouseY - centroBotaoY, 2)
         );
 
+        //Se o mouse estiver perto (menos de 100px)
         if(distancia < 100) {
             //Gerar nova posição X aleatória no painel
             int novoX = random.nextInt(
                 Math.max(1, painel.getWidth() - botaoLargura)
             );
 
-            //Gerar nova posição Y aleatória
+            //Gerar nova posição Y aleatória no painel
             int novoY = random.nextInt(
                 Math.max(1, painel.getWidth() - botaoAltura)
             );
 
+        //Define nova posição do botão
         botao.setLocation(novoX, novoY);
         }
     }
