@@ -1,4 +1,6 @@
-
+import java.awt.*;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
 import java.util.Random;
@@ -10,9 +12,13 @@ public class BotaoFujao extends JFrame {
     // Criação de componentes
     private JButton botao;
     private JPanel painel;
+    private JLabel labelModo;
     private Random random = new Random();
+    private String modo = "Fácil";
+    private int distanciaLimite;
+    
 
-    //Constructor = Ação de construir a classe
+    //Construtor = Ação de construir a classe
     public BotaoFujao(){
         //Titulo
         setTitle("Botão Fujão");
@@ -23,10 +29,14 @@ public class BotaoFujao extends JFrame {
         //local de aparição
         setLocationRelativeTo(null);
 
+        setLayout(new BorderLayout());
         //criação do painel
         painel = new JPanel(null);
+        labelModo = new JLabel("Modo: Fácil - Precissone ESPAÇO para trocar o modo", SwingConstants.CENTER);
+        add(labelModo,BorderLayout.NORTH);
+        painel.setBackground(Color.ORANGE);
         //adiciona painel na tela
-        add(painel);
+        add(painel,BorderLayout.CENTER);
 
         //Cria o botão
         botao = new JButton("Clique aqui!");
@@ -45,9 +55,32 @@ public class BotaoFujao extends JFrame {
                 fugirDoMouse(e);
             }
         });
+
+        addKeyListener(new KeyAdapter() {
+            @Override
+
+            public void KeyPressed(KeyEvent e) {
+                if(e.getKeyCode() == KeyEvent.VK+SAPCE){
+                    atualizarModo();
+                }
+            }
+        });
+        setFocusable(true);
         //Torna a Tela visível
         setVisible(true);
     }
+
+    private void atualizarModo(){
+          if (modo.equals("Fácil")) {
+             distanciaLimite = 100;
+             modo = "Difícil";
+            } else {
+              distanciaLimite = 50;
+              modo = "Fácil";
+            }
+            labelModo.setText("Modo: "+ modo + " - Pressione ESPAÇO para trocar");
+    }
+
 
     private void fugirDoMouse(MouseEvent e){
         //Pega a posição do Mouse
@@ -72,16 +105,23 @@ public class BotaoFujao extends JFrame {
         );
 
         //Se o mouse estiver perto (menos de 100px)
-        if(distancia < 100) {
-            //Gerar nova posição X aleatória no painel
-            int novoX = random.nextInt(
-                Math.max(1, painel.getWidth() - botaoLargura)
-            );
+        if(distancia < distanciaLimite) {
+            int painelLargura = painel.getWidth();
+            int painelAltura = painel.getHeight();
+            int novoX,novoY;
 
-            //Gerar nova posição Y aleatória no painel
-            int novoY = random.nextInt(
-                Math.max(1, painel.getWidth() - botaoAltura)
-            );
+            if(modo.equals("Fácil")){
+                novoX= random.nextInt(Math.max(1,painelLargura-botaoLargura));
+                novoY= random.nextInt(Math.max(1,painelAltura-botaoAltura));
+            } else {
+                int salto = 120;
+                if (mouseX < centroBotaoX){
+                    novoX = botaoX + salto;
+                } else {
+                    novoX = botaoX - salto;
+                }
+            }
+            //Gerar nova posição X aleatória no painel
 
         //Define nova posição do botão
         botao.setLocation(novoX, novoY);
